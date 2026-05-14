@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cheat Sheet Avanzado: HTML5, CSS Flexbox y JavaScript DOM</title>
+    <style>
+        :root {
+            --primary: #0f172a;
+            --secondary: #3b82f6;
+            --accent: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --bg-body: #f8fafc;
+            --bg-card: #ffffff;
+            --text-main: #334155;
+            --text-light: #64748b;
+            --code-bg: #1e293b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Navegación Fija */
+        nav {
+            background-color: var(--primary);
+            padding: 15px 20px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #f1f5f9;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: color 0.2s ease;
+        }
+
+        nav a:hover {
+            color: var(--secondary);
+        }
+
+        /* Encabezado */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, #1e3a8a 100%);
+            color: white;
+            padding: 140px 20px 70px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            color: #93c5fd;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 25px;
+        }
+
+        /* Secciones */
+        section {
+            background-color: var(--bg-card);
+            padding: 35px;
+            margin-bottom: 35px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        }
+
+        h2 {
+            color: var(--primary);
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            border-left: 5px solid var(--secondary);
+            padding-left: 15px;
+            font-weight: 700;
+        }
+
+        h3 {
+            color: #1e40af;
+            font-size: 1.2rem;
+            margin: 25px 0 12px;
+            font-weight: 600;
+        }
+
+        p {
+            margin-bottom: 15px;
+            color: var(--text-main);
+        }
+
+        ul, ol {
+            margin-bottom: 15px;
+            padding-left: 25px;
+        }
+
+        li {
+            margin-bottom: 6px;
+        }
+
+        /* Tablas */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            border: 1px solid #e2e8f0;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f1f5f9;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        /* Bloques de Código */
+        pre {
+            background-color: var(--code-bg);
+            color: #e2e8f0;
+            padding: 18px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9rem;
+            margin: 15px 0;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        code {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: #e2e8f0;
+            color: #0f172a;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+            border-radius: 0;
+        }
+
+        /* Notas e Insignias */
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .badge-html { background-color: #ffedd5; color: #ea580c; }
+        .badge-css { background-color: #dbeafe; color: #2563eb; }
+        .badge-js { background-color: #fef9c3; color: #ca8a04; }
+
+        .note-box {
+            background-color: #eff6ff;
+            border-left: 4px solid var(--secondary);
+            padding: 15px;
+            border-radius: 0 8px 8px 0;
+            margin: 20px 0;
+        }
+
+        .note-box strong {
+            color: #1e40af;
+        }
+
+        .danger-box {
+            background-color: #fef2f2;
+            border-left: 4px solid var(--danger);
+            padding: 15px;
+            border-radius: 0 8px 8px 0;
+            margin: 20px 0;
+        }
+
+        .danger-box strong {
+            color: #991b1b;
+        }
+
+        footer {
+            background-color: var(--primary);
+            color: #94a3b8;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 60px;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 { font-size: 1.8rem; }
+            section { padding: 20px; }
+            nav ul { gap: 12px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="#html-semantica">HTML Semántico</a></li>
+            <li><a href="#html-formularios">Formularios Interactivos</a></li>
+            <li><a href="#css-maquetacion">Maquetación Flexbox</a></li>
+            <li><a href="#js-dom">Manipulación DOM</a></li>
+            <li><a href="#js-eventos">Eventos y Datos</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <h1>Compendio del Desarrollador Web</h1>
+        <p>Apuntes técnicos completos basados en la estructura semántica de HTML5, diseño con CSS Flexbox e interactividad dinámica con JavaScript.</p>
+    </header>
+
+    <div class="container">
+
+        <!-- SECCIÓN 1: ESTRUCTURA SEMÁNTICA -->
+        <section id="html-semantica">
+            <span class="badge badge-html">HTML5 Estructural</span>
+            <h2>1. Estructura de Contenido: Listas y Tablas Semánticas</h2>
+            <p>La web se concibe como una colección de contenedores estructurados jerárquicamente. El uso correcto de etiquetas semánticas no solo organiza visualmente la información, sino que define su relevancia para los motores de búsqueda y tecnologías de asistencia.</p>
+            
+            <h3>Organización con Tablas Semánticas</h3>
+            <p>Para conjuntos de datos complejos, es crucial utilizar los contenedores estructurales de tabla correspondientes:</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Etiqueta</th>
+                        <th>Propósito Estructural</th>
+                        <th>Buenas Prácticas</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>&lt;table&gt;</code></td>
+                        <td>Contenedor principal de la tabla.</td>
+                        <td>No usar para maquetación visual de layouts.</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;thead&gt;</code></td>
+                        <td>Agrupa el bloque de encabezados.</td>
+                        <td>Ayuda a fijar cabeceras en lecturas largas.</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;tbody&gt;</code></td>
+                        <td>Cuerpo de datos principal.</td>
+                        <td>Permite separar el scroll de los datos y de la cabecera.</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;tr&gt;</code></td>
+                        <td>Fila de la tabla (Table Row).</td>
+                        <td>Contiene celdas de datos o de encabezados.</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;th&gt;</code></td>
+                        <td>Celda de encabezado (Table Header).</td>
+                        <td>Por defecto renderiza el texto en negrita y centrado.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="note-box">
+                <strong>Nota sobre accesibilidad:</strong> La declaración correcta de <code>&lt;!DOCTYPE html&gt;</code> al inicio de cualquier archivo le indica al navegador web que interprete el documento bajo los estándares modernos de HTML5, asegurando un renderizado uniforme.
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: FORMULARIOS -->
+        <section id="html-formularios">
+            <span class="badge badge-html">Formularios e Inputs</span>
+            <h2>2. Formulación Interactiva y Atributos de Control</h2>
+            <p>Los formularios constituyen el canal principal de captura de datos del usuario. HTML5 expande las capacidades mediante atributos interactivos integrados.</p>
+            
+            <h3>Elementos Clave de Captura</h3>
+            <ul>
+                <li><strong>Placeholder:</strong> Atributo (<code>placeholder="..."</code>) que actúa como sugerencia visual temporal dentro de un campo de entrada. Desaparece de forma automática tan pronto como el usuario introduce el primer carácter.</li>
+                <li><strong>Campos de selección avanzados:</strong> Uso de etiquetas combinadas de control como <code>&lt;select&gt;</code>, selectores rápidos (<code>radio</code>), casillas de verificación (<code>checkbox</code>) y áreas de texto multilínea (<code>&lt;textarea&gt;</code>).</li>
+                <li><strong>Etiquetas enlazadas:</strong> El uso de <code>&lt;label for="id-del-input"&gt;</code> mejora la usabilidad permitiendo hacer clic en el texto para activar el foco del elemento de entrada.</li>
+            </ul>
+
+            <h3>Estructura del Código del Enlace Dinámico</h3>
+            <pre><code>&lt;!-- Modificación dinámica de atributos de enlace --&gt;
+&lt;div id="container"&gt;
+    &lt;a href="https://www.google.com" target="_blank" id="miEnlace"&gt;Visitar Buscador&lt;/a&gt;
+&lt;/div&gt;</code></pre>
+        </section>
+
+        <!-- SECCIÓN 3: MAQUETACIÓN CSS FLEXBOX -->
+        <section id="css-maquetacion">
+            <span class="badge badge-css">CSS3 Layout</span>
+            <h2>3. Maquetación Basada en Cajas: El Estándar Flexbox</h2>
+            <p>La arquitectura moderna concibe la interfaz como una serie de "cajas invisibles". El modelo de cajas de Flexbox (Flexible Box) transforma de manera óptima las estructuras lineales (filas) en flujos de columnas responsivos.</p>
+            
+            <h3>Propiedades Fundamentales</h3>
+            <ol>
+                <li><strong>Activación:</strong> Se declara sobre el contenedor padre mediante <code>display: flex;</code>.</li>
+                <li><strong>Ejes de control:</strong> <code>flex-direction</code> define el eje principal (filas o columnas).</li>
+                <li><strong>Alineación del eje principal:</strong> <code>justify-content</code> distribuye el espacio sobrante entre o alrededor de los elementos hijos (flex items).</li>
+                <li><strong>Alineación del eje secundario:</strong> <code>align-items</code> gestiona la posición vertical o transversal de los elementos integrados.</li>
+            </ol>
+        </section>
+
+        <!-- SECCIÓN 4: MANIPULACIÓN DEL DOM -->
+        <section id="js-dom">
+            <span class="badge badge-js">JavaScript DOM</span>
+            <h2>4. Interacción Dinámica y Manipulación del DOM</h2>
+            <p>JavaScript permite acceder, leer y modificar en tiempo real el Document Object Model (DOM), transformando documentos estáticos en interfaces completamente dinámicas.</p>
+            
+            <h3>Métodos Críticos de Creación e Inserción</h3>
+            <p>Cuando se genera contenido interactivo con JS, los elementos pasan por un proceso de ciclo de vida en memoria:</p>
+            <pre><code>// 1. Creación en memoria (No es visible aún en la página)
+var nuevoTitulo = document.createElement("h1");
+
+// 2. Configuración de propiedades y contenido
+nuevoTitulo.textContent = "Título Dinámico Generado desde JS";
+nuevoTitulo.id = "main-title";
+
+// 3. Inserción física en el documento (Renderizado en el DOM)
+document.body.appendChild(nuevoTitulo);</code></pre>
+
+            <h3>Acceso y Modificación de Atributos Existentes</h3>
+            <p>Es posible alterar el comportamiento o hipervínculo de un elemento recuperándolo mediante selectores y reescribiendo sus propiedades nativas de manera inmediata:</p>
+            <pre><code>// Selección de elemento
+var enlaceElemento = document.querySelector("a");
+
+// Lectura y reescritura de propiedades
+enlaceElemento.href = "https://www.bing.com";
+enlaceElemento.textContent = "Ir a buscador alternativo";</code></pre>
+        </section>
+
+        <!-- SECCIÓN 5: EVENTOS Y DATOS -->
+        <section id="js-eventos">
+            <span class="badge badge-js">JavaScript Avanzado</span>
+            <h2>5. Gestión de Eventos, Burbujeo y Tipos de Datos</h2>
+            <p>La interacción robusta requiere capturar los eventos del usuario de manera eficiente y procesar los tipos de datos de forma matemática segura.</p>
+
+            <h3>Burbujeo de Eventos (Event Bubbling) y Delegación</h3>
+            <p>Cuando un evento (como un clic) ocurre en un elemento hijo (por ejemplo, un botón), este evento se propaga jerárquicamente hacia arriba a través de sus elementos contenedores (padres):</p>
+            <pre><code>// Captura el clic en el contenedor padre estático para manejar hijos dinámicos
+document.getElementById("app").addEventListener("click", function(event) {
+    // Evalúa si el origen real del clic (target) contiene la clase objetivo
+    if (event.target.classList.contains("deleteButton")) {
+        // Remueve el contenedor de la tarjeta entera (el elemento padre directo)
+        event.target.parentElement.remove();
+    }
+});</code></pre>
+
+            <div class="danger-box">
+                <strong>¡Advertencia Crítica de Tipos de Datos!</strong> La propiedad <code>value</code> obtenida de cualquier campo de entrada (<code>&lt;input&gt;</code>) <strong>siempre devuelve una cadena de texto (string)</strong>, incluso si el campo está definido explícitamente como <code>type="number"</code>.
+            </div>
+
+            <h3>Funciones de Conversión de Tipos Obligatorias</h3>
+            <p>Si intentas realizar operaciones aritméticas con valores extraídos directamente de un input sin convertirlos previamente, JavaScript concatenará los valores en lugar de sumarlos (ej. <code>"45" + 1 = "451"</code>). Utiliza siempre los métodos nativos de casteo:</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Método de Conversión</th>
+                        <th>Resultado Esperado</th>
+                        <th>Ejemplo Práctico</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>Number(valor)</code></td>
+                        <td>Conversión matemática general.</td>
+                        <td><code>Number("12.4") // Devuelve 12.4</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>parseInt(valor)</code></td>
+                        <td>Extrae y devuelve un número entero truncando decimales.</td>
+                        <td><code>parseInt("45.9") // Devuelve 45</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>parseFloat(valor)</code></td>
+                        <td>Conserva los puntos flotantes y precisión decimal.</td>
+                        <td><code>parseFloat("73.25") // Devuelve 73.25</code></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Atributos Personalizados de Almacenamiento (data-*)</h3>
+            <p>Los atributos de datos personalizados permiten guardar metadatos no visibles en la interfaz directamente en el HTML, accesibles de inmediato mediante la propiedad de lectura de JavaScript <code>element.dataset</code>:</p>
+            <pre><code>// HTML asociado: &lt;div id="producto" data-exact-amount="150"&gt;&lt;/div&gt;
+var elementoProducto = document.getElementById("producto");
+var precioInvisble = elementoProducto.dataset.exactAmount; // Devuelve "150"</code></pre>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Compendio Técnico del Desarrollador Web Avanzado. Desarrollado con Estándares HTML5 Semánticos y Limpios.</p>
+    </footer>
+
+</body>
+</html>
